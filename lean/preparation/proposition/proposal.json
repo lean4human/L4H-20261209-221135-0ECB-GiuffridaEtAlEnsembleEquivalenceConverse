@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal{G}_n=\\{0,1\\}^{n\\times n}$ and $c_n:\\mathcal{G}_n\\to\\mathbb{R}$.",
+      "id": "matrix-and-statistic-domain",
+      "lean_fragment": "abbrev EnsembleEquivalenceConverse.BinaryMatrix (n : ℕ) := Fin n → Fin n → Bool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an attained value $a$, let $\\Omega_n(a)=|\\{G\\in\\mathcal{G}_n:c_n(G)=a\\}|$. The microcanonical law $P_{\\mathrm{mic},n}(\\cdot;a)$ is uniform on this fiber and zero off it.",
+      "id": "attained-fiber-and-microcanonical-law",
+      "lean_fragment": "noncomputable def EnsembleEquivalenceConverse.omega {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (c : ℝ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun G : BinaryMatrix n => stat G = c).card\n\nnoncomputable def EnsembleEquivalenceConverse.pMic {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (c : ℝ) (G : BinaryMatrix n) : ℝ := by\n  classical\n  exact if stat G = c then 1 / (omega stat c : ℝ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP_{\\mathrm{can},n}(G;\\theta)=\\frac{e^{-\\theta c_n(G)}}{\\sum_{H\\in\\mathcal{G}_n}e^{-\\theta c_n(H)}}\\qquad(\\theta\\in\\mathbb{R}).\n$$",
+      "id": "canonical-law",
+      "lean_fragment": "noncomputable def EnsembleEquivalenceConverse.pCan {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (θ : ℝ) (G : BinaryMatrix n) : ℝ :=\n  Real.exp (-θ * stat G) / ∑ H : BinaryMatrix n, Real.exp (-θ * stat H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximized likelihoods are $L_{\\mathrm{mic},n}(G)=1/\\Omega_n(c_n(G))$ and $L_{\\mathrm{can},n}(G)=\\sup_{\\theta\\in\\mathbb{R}}P_{\\mathrm{can},n}(G;\\theta)$.",
+      "id": "maximized-likelihoods",
+      "lean_fragment": "noncomputable def EnsembleEquivalenceConverse.lMic {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (G : BinaryMatrix n) : ℝ :=\n  1 / (omega stat (stat G) : ℝ)\n\nnoncomputable def EnsembleEquivalenceConverse.lCan {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (G : BinaryMatrix n) : ℝ :=\n  ⨆ θ : ℝ, pCan stat θ G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $M\\in\\{\\mathrm{mic},\\mathrm{can}\\}$, the normalized maximum likelihood law is $\\bar P_{M,n}(G)=L_{M,n}(G)/\\sum_{H\\in\\mathcal{G}_n}L_{M,n}(H)$.",
+      "id": "normalized-maximum-likelihood",
+      "lean_fragment": "noncomputable def EnsembleEquivalenceConverse.nmlMic {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (G : BinaryMatrix n) : ℝ :=\n  lMic stat G / ∑ H : BinaryMatrix n, lMic stat H\n\nnoncomputable def EnsembleEquivalenceConverse.nmlCan {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (G : BinaryMatrix n) : ℝ :=\n  lCan stat G / ∑ H : BinaryMatrix n, lCan stat H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The KL divergence is $D_{\\mathrm{KL}}(P\\Vert Q)=\\sum_{G\\in\\mathcal{G}_n}P(G)\\log(P(G)/Q(G))$, with zero summands where $P(G)=0$.",
+      "id": "kl-divergence",
+      "lean_fragment": "noncomputable def EnsembleEquivalenceConverse.klDivergence {n : ℕ}\n    (p q : BinaryMatrix n → ℝ) : ℝ :=\n  ∑ G : BinaryMatrix n, p G * Real.log (p G / q G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every family of scalar statistics $(c_n)_{n\\ge 0}$ on binary $n\\times n$ matrices, suppose the divergence between the microcanonical and canonical normalized maximum likelihood laws satisfies\n$$\n\\lim_{n\\to\\infty}\\frac{D_{\\mathrm{KL}}(\\bar P_{\\mathrm{mic},n}\\Vert\\bar P_{\\mathrm{can},n})}{n}=0.\n$$",
+      "id": "model-limit-hypothesis",
+      "lean_fragment": "noncomputable def EnsembleEquivalenceConverse.modelDiv {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) : ℝ :=\n  klDivergence (nmlMic stat) (nmlCan stat)\n\n/-- The converse of (71) for scalar statistics on binary square matrices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ stat : ∀ n : ℕ, BinaryMatrix n → ℝ,\n    Tendsto (fun n : ℕ => modelDiv (stat n) / n) atTop (𝓝 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does it follow that for every sequence of observed matrices $(G_n^*)$ and every real parameter sequence $(\\theta_n)$ satisfying $\\mathbb{E}_{P_{\\mathrm{can},n}(\\cdot;\\theta_n)}[c_n]=c_n(G_n^*)$ for all sufficiently large $n$,",
+      "id": "eventual-expectation-matching",
+      "lean_fragment": "      ∀ (obs : ∀ n : ℕ, BinaryMatrix n) (θ : ℕ → ℝ),\n        (∀ᶠ n in atTop, IsMatched (stat n) (θ n) (obs n)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does it follow that for every sequence of observed matrices $(G_n^*)$ and every real parameter sequence $(\\theta_n)$ satisfying $\\mathbb{E}_{P_{\\mathrm{can},n}(\\cdot;\\theta_n)}[c_n]=c_n(G_n^*)$ for all sufficiently large $n$,\n$$\n\\lim_{n\\to\\infty}\\frac{D_{\\mathrm{KL}}\\bigl(P_{\\mathrm{mic},n}(\\cdot;c_n(G_n^*))\\Vert P_{\\mathrm{can},n}(\\cdot;\\theta_n)\\bigr)}{n}=0?\n$$",
+      "id": "measure-limit-conclusion",
+      "lean_fragment": "      ∀ (obs : ∀ n : ℕ, BinaryMatrix n) (θ : ℕ → ℝ),\n        (∀ᶠ n in atTop, IsMatched (stat n) (θ n) (obs n)) →\n          Tendsto (fun n : ℕ => measureDiv (stat n) (obs n) (θ n) / n) atTop (𝓝 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2e04c878897afc86dc107acd0937cb85d2a3d8cb",
+  "reading": {
+    "en": {
+      "contribution": "The target states this converse for real scalar statistics on binary square matrices, with both divergences scaled by the row count and matching required eventually along the observation and parameter sequences.",
+      "credit": "Giuffrida, Squartini, Grünwald and Garlaschelli give (71) and leave its general converse to future work after reporting it for their one-sided local constraints. The later TrureTuring declaration registered in issue #18580 refutes the deposited restriction.",
+      "motivation": "Model-level KL averages the difference of description lengths under the microcanonical NML law. The converse asks whether its vanishing value per row controls the divergence at each observed fiber under canonical expectation matching.",
+      "statement": "For every family of scalar statistics $(c_n)_{n\\ge 0}$ on binary $n\\times n$ matrices, suppose the divergence between the microcanonical and canonical normalized maximum likelihood laws satisfies\n$$\n\\lim_{n\\to\\infty}\\frac{D_{\\mathrm{KL}}(\\bar P_{\\mathrm{mic},n}\\Vert\\bar P_{\\mathrm{can},n})}{n}=0.\n$$\nDoes it follow that for every sequence of observed matrices $(G_n^*)$ and every real parameter sequence $(\\theta_n)$ satisfying $\\mathbb{E}_{P_{\\mathrm{can},n}(\\cdot;\\theta_n)}[c_n]=c_n(G_n^*)$ for all sufficiently large $n$,\n$$\n\\lim_{n\\to\\infty}\\frac{D_{\\mathrm{KL}}\\bigl(P_{\\mathrm{mic},n}(\\cdot;c_n(G_n^*))\\Vert P_{\\mathrm{can},n}(\\cdot;\\theta_n)\\bigr)}{n}=0?\n$$",
+      "title": "Does model-level equivalence imply measure-level ensemble equivalence on binary square matrices?"
+    },
+    "zh": {
+      "contribution": "冻结命题把这一逆向蕴含具体写为二元方阵上的实值标量统计量命题。两个散度均除以行数，对任意观测序列和实参数序列要求匹配最终成立。",
+      "credit": "Giuffrida、Squartini、Grünwald 与 Garlaschelli 在式 (71) 给出正向蕴含，报告其单侧局部约束情形的逆向成立，并把一般逆向留作后续研究。登记于 issue #18580 的 TrureTuring 声明随后否证本题所录限制。",
+      "motivation": "模型层面的 KL 散度比较覆盖全部数据的两种归一化最大似然分布。逆命题询问，若该散度按行数归一化后趋零，能否控制每个最终满足正则期望匹配的观测序列上的测度散度。",
+      "statement": "对任意一族定义在 $n\\times n$ 二元方阵上的实值统计量 $(c_n)_{n\\ge 0}$，假设微正则与正则模型的归一化最大似然分布满足\n$$\n\\lim_{n\\to\\infty}\\frac{D_{\\mathrm{KL}}(\\bar P_{\\mathrm{mic},n}\\Vert\\bar P_{\\mathrm{can},n})}{n}=0.\n$$\n那么，对任意观测矩阵序列 $(G_n^*)$ 和任意实参数序列 $(\\theta_n)$，若对所有充分大的 $n$ 都有 $\\mathbb{E}_{P_{\\mathrm{can},n}(\\cdot;\\theta_n)}[c_n]=c_n(G_n^*)$，是否必有\n$$\n\\lim_{n\\to\\infty}\\frac{D_{\\mathrm{KL}}\\bigl(P_{\\mathrm{mic},n}(\\cdot;c_n(G_n^*))\\Vert P_{\\mathrm{can},n}(\\cdot;\\theta_n)\\bigr)}{n}=0?\n$$",
+      "title": "二元方阵上的模型层面等价是否蕴含测度层面的系综等价？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-221135-0ECB-GiuffridaEtAlEnsembleEquivalenceConverse",
+  "review_scope": {
+    "boundary_cases": "The zero size is immaterial to atTop. Fibers of observed values are nonempty and canonical masses are positive. The canonical supremum encodes boundary likelihoods, while the matching premise only concerns finite real parameters.",
+    "correspondence": {
+      "conclusion": "The measure-level KL from the observed microcanonical fiber law to the matched canonical law, divided by the row count, must tend to zero as in equation (35).",
+      "correspondence": "The quantifier nesting, two ordered KL arguments, expectation equality, natural logarithm and common row-count normalization match the frozen manuscript and Target.lean.",
+      "definitions": "Equations (8), (12), (15)–(17) and (20)–(22) supply the NML construction, matrix space, fiber count, microcanonical law, canonical law, matching and the measured KL. The family likelihood uses the supremum value over finite parameters.",
+      "hypotheses": "The model-level KL per row tends to zero for the statistic family. For each observation and real parameter sequence, the observed statistic equals its canonical expectation eventually.",
+      "reviewer": "site-review-x9reCHdASQ9TXuGRHZsM9A-dMjXaPMhN8VX5nIMXVcw",
+      "scope": "The target specializes the source question to n by n binary matrices, one real statistic and eventually finite matching. The one-sided local-constraint result and the independent NML-optimal-prior question have their own scopes.",
+      "source_statement": "ArXiv:2307.05645v4, §IV.C, p. 9, equations (69)–(71) and the paragraph immediately after (71) give the model divergence, its limiting scale and the general converse question."
+    },
+    "dependencies": "The target defines its own laws, divergence and model and measure limits using Mathlib. A separate proof submission cites the registered TrureTuring result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "The sample space is every Fin n by Fin n Boolean matrix. The scalar statistic and each canonical parameter are real. Matrix sizes index full sequences over the naturals.",
+    "nonvacuity": "Constant statistics already realize both premises. The fixed TrureTuring theorem also supplies a nonconstant statistic family with vanishing model divergence per row and eventually matched finite parameters.",
+    "preparer": "site-publication-2e04c878897afc86dc107acd0937cb85d2a3d8cb",
+    "reviewer": "site-review-x9reCHdASQ9TXuGRHZsM9A-dMjXaPMhN8VX5nIMXVcw",
+    "source_sha256": "3bb671f784693260c6f78006c3c05d70a9c08ffd353fd18677572fa6e4d7a394",
+    "target_digest": "d109c4d41f3a87747b0bd190a3e9112c8531308e6fbd6dcdd41001c5e7d9d19c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesca Giuffrida",
+      "Tiziano Squartini",
+      "Peter Grünwald",
+      "Diego Garlaschelli"
+    ],
+    "locator": "arXiv:2307.05645v4, Section IV.C, “Future research: Towards model-level equivalence,” p. 9, equations (69)–(71) and the paragraph immediately following (71), “The reverse implication … will be investigated in future work.”",
+    "path": "README.md",
+    "prior_credit": "Giuffrida, Squartini, Grünwald and Garlaschelli state the forward implication in (71) and report the converse for their one-sided local constraints. The cited TrureTuring theorem refutes the converse already for a scalar statistic on binary square matrices with eventual finite expectation matching.",
+    "revision": "2e04c878897afc86dc107acd0937cb85d2a3d8cb",
+    "sha256": "3bb671f784693260c6f78006c3c05d70a9c08ffd353fd18677572fa6e4d7a394"
+  },
+  "source_digest": "3bb671f784693260c6f78006c3c05d70a9c08ffd353fd18677572fa6e4d7a394",
+  "sources": {
+    "README.md": {
+      "sha256": "3bb671f784693260c6f78006c3c05d70a9c08ffd353fd18677572fa6e4d7a394"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\nopen scoped BigOperators\n\nabbrev EnsembleEquivalenceConverse.BinaryMatrix (n : ℕ) := Fin n → Fin n → Bool\n\nopen EnsembleEquivalenceConverse\n\nnoncomputable def EnsembleEquivalenceConverse.omega {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (c : ℝ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun G : BinaryMatrix n => stat G = c).card\n\nnoncomputable def EnsembleEquivalenceConverse.pMic {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (c : ℝ) (G : BinaryMatrix n) : ℝ := by\n  classical\n  exact if stat G = c then 1 / (omega stat c : ℝ) else 0\n\nnoncomputable def EnsembleEquivalenceConverse.pCan {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (θ : ℝ) (G : BinaryMatrix n) : ℝ :=\n  Real.exp (-θ * stat G) / ∑ H : BinaryMatrix n, Real.exp (-θ * stat H)\n\ndef EnsembleEquivalenceConverse.IsMatched {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (θ : ℝ) (G : BinaryMatrix n) : Prop :=\n  (∑ H : BinaryMatrix n, pCan stat θ H * stat H) = stat G\n\nnoncomputable def EnsembleEquivalenceConverse.klDivergence {n : ℕ}\n    (p q : BinaryMatrix n → ℝ) : ℝ :=\n  ∑ G : BinaryMatrix n, p G * Real.log (p G / q G)\n\nnoncomputable def EnsembleEquivalenceConverse.measureDiv {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (G : BinaryMatrix n) (θ : ℝ) : ℝ :=\n  klDivergence (pMic stat (stat G)) (pCan stat θ)\n\nnoncomputable def EnsembleEquivalenceConverse.lMic {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (G : BinaryMatrix n) : ℝ :=\n  1 / (omega stat (stat G) : ℝ)\n\nnoncomputable def EnsembleEquivalenceConverse.lCan {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (G : BinaryMatrix n) : ℝ :=\n  ⨆ θ : ℝ, pCan stat θ G\n\nnoncomputable def EnsembleEquivalenceConverse.nmlMic {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (G : BinaryMatrix n) : ℝ :=\n  lMic stat G / ∑ H : BinaryMatrix n, lMic stat H\n\nnoncomputable def EnsembleEquivalenceConverse.nmlCan {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) (G : BinaryMatrix n) : ℝ :=\n  lCan stat G / ∑ H : BinaryMatrix n, lCan stat H\n\nnoncomputable def EnsembleEquivalenceConverse.modelDiv {n : ℕ}\n    (stat : BinaryMatrix n → ℝ) : ℝ :=\n  klDivergence (nmlMic stat) (nmlCan stat)\n\n/-- The converse of (71) for scalar statistics on binary square matrices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ stat : ∀ n : ℕ, BinaryMatrix n → ℝ,\n    Tendsto (fun n : ℕ => modelDiv (stat n) / n) atTop (𝓝 0) →\n      ∀ (obs : ∀ n : ℕ, BinaryMatrix n) (θ : ℕ → ℝ),\n        (∀ᶠ n in atTop, IsMatched (stat n) (θ n) (obs n)) →\n          Tendsto (fun n : ℕ => measureDiv (stat n) (obs n) (θ n) / n) atTop (𝓝 0)\n",
+    "state": "preparing",
+    "target_digest": "d109c4d41f3a87747b0bd190a3e9112c8531308e6fbd6dcdd41001c5e7d9d19c"
+  },
+  "target_id": "proposition"
+}
