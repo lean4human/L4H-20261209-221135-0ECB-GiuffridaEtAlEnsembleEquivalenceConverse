@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-221135-0ECB-GiuffridaEtAlEnsembleEquivalenceConverse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every family of scalar statistics $(c_n)_{n\\ge 0}$ on binary $n\\times n$ matrices, suppose the divergence between the microcanonical and canonical normalized maximum likelihood laws satisfies\n$$\n\\lim_{n\\to\\infty}\\frac{D_{\\mathrm{KL}}(\\bar P_{\\mathrm{mic},n}\\Vert\\bar P_{\\mathrm{can},n})}{n}=0.\n$$\nDoes it follow that for every sequence of observed matrices $(G_n^*)$ and every real parameter sequence $(\\theta_n)$ satisfying $\\mathbb{E}_{P_{\\mathrm{can},n}(\\cdot;\\theta_n)}[c_n]=c_n(G_n^*)$ for all sufficiently large $n$,\n$$\n\\lim_{n\\to\\infty}\\frac{D_{\\mathrm{KL}}\\bigl(P_{\\mathrm{mic},n}(\\cdot;c_n(G_n^*))\\Vert P_{\\mathrm{can},n}(\\cdot;\\theta_n)\\bigr)}{n}=0?\n$$",
+          "title": "Does model-level equivalence imply measure-level ensemble equivalence on binary square matrices?",
+          "value": "The implication asks whether the KL divergence of the two normalized maximum likelihood laws controls the divergence at every eventually matched sequence of observations at the same scale."
+        },
+        "zh": {
+          "statement": "对任意一族定义在 $n\\times n$ 二元方阵上的实值统计量 $(c_n)_{n\\ge 0}$，假设微正则与正则模型的归一化最大似然分布满足\n$$\n\\lim_{n\\to\\infty}\\frac{D_{\\mathrm{KL}}(\\bar P_{\\mathrm{mic},n}\\Vert\\bar P_{\\mathrm{can},n})}{n}=0.\n$$\n那么，对任意观测矩阵序列 $(G_n^*)$ 和任意实参数序列 $(\\theta_n)$，若对所有充分大的 $n$ 都有 $\\mathbb{E}_{P_{\\mathrm{can},n}(\\cdot;\\theta_n)}[c_n]=c_n(G_n^*)$，是否必有\n$$\n\\lim_{n\\to\\infty}\\frac{D_{\\mathrm{KL}}\\bigl(P_{\\mathrm{mic},n}(\\cdot;c_n(G_n^*))\\Vert P_{\\mathrm{can},n}(\\cdot;\\theta_n)\\bigr)}{n}=0?\n$$",
+          "title": "二元方阵上的模型层面等价是否蕴含测度层面的系综等价？",
+          "value": "这一逆命题检验两种归一化最大似然分布之间的 KL 散度能否在同一尺度下控制任意最终满足参数匹配的观测序列上的散度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Francesca Giuffrida",
+          "Tiziano Squartini",
+          "Peter Grünwald",
+          "Diego Garlaschelli"
+        ],
+        "locator": "arXiv:2307.05645v4, Section IV.C, “Future research: Towards model-level equivalence,” p. 9, equations (69)–(71) and the paragraph immediately following (71), “The reverse implication … will be investigated in future work.”",
+        "path": "README.md",
+        "prior_credit": "Giuffrida, Squartini, Grünwald and Garlaschelli state the forward implication in (71) and report the converse for their one-sided local constraints. The cited TrureTuring theorem refutes the converse already for a scalar statistic on binary square matrices with eventual finite expectation matching.",
+        "revision": "2e04c878897afc86dc107acd0937cb85d2a3d8cb",
+        "sha256": "3bb671f784693260c6f78006c3c05d70a9c08ffd353fd18677572fa6e4d7a394"
+      },
+      "state": "preparing",
+      "target_digest": "d109c4d41f3a87747b0bd190a3e9112c8531308e6fbd6dcdd41001c5e7d9d19c"
+    }
+  }
 }
