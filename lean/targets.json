@@ -24,6 +24,30 @@
           "value": "这一逆命题检验两种归一化最大似然分布之间的 KL 散度能否在同一尺度下控制任意最终满足参数匹配的观测序列上的散度。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero size is immaterial to atTop. Fibers of observed values are nonempty and canonical masses are positive. The canonical supremum encodes boundary likelihoods, while the matching premise only concerns finite real parameters.",
+        "correspondence": {
+          "conclusion": "The measure-level KL from the observed microcanonical fiber law to the matched canonical law, divided by the row count, must tend to zero as in equation (35).",
+          "correspondence": "The quantifier nesting, two ordered KL arguments, expectation equality, natural logarithm and common row-count normalization match the frozen manuscript and Target.lean.",
+          "definitions": "Equations (8), (12), (15)–(17) and (20)–(22) supply the NML construction, matrix space, fiber count, microcanonical law, canonical law, matching and the measured KL. The family likelihood uses the supremum value over finite parameters.",
+          "hypotheses": "The model-level KL per row tends to zero for the statistic family. For each observation and real parameter sequence, the observed statistic equals its canonical expectation eventually.",
+          "reviewer": "site-review-x9reCHdASQ9TXuGRHZsM9A-dMjXaPMhN8VX5nIMXVcw",
+          "scope": "The target specializes the source question to n by n binary matrices, one real statistic and eventually finite matching. The one-sided local-constraint result and the independent NML-optimal-prior question have their own scopes.",
+          "source_statement": "ArXiv:2307.05645v4, §IV.C, p. 9, equations (69)–(71) and the paragraph immediately after (71) give the model divergence, its limiting scale and the general converse question."
+        },
+        "dependencies": "The target defines its own laws, divergence and model and measure limits using Mathlib. A separate proof submission cites the registered TrureTuring result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "The sample space is every Fin n by Fin n Boolean matrix. The scalar statistic and each canonical parameter are real. Matrix sizes index full sequences over the naturals.",
+        "evidence": {
+          "audit_sha256": "fc16138e0050532649c4287a081a29642a7d8c271f009d659f8325ac8248f09b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "601d1117cd39d26c1a905ba9e087f2de4f8cffe6a96fc6f51a28ad0242a50928"
+        },
+        "nonvacuity": "Constant statistics already realize both premises. The fixed TrureTuring theorem also supplies a nonconstant statistic family with vanishing model divergence per row and eventually matched finite parameters.",
+        "preparer": "site-publication-2e04c878897afc86dc107acd0937cb85d2a3d8cb",
+        "reviewer": "site-review-x9reCHdASQ9TXuGRHZsM9A-dMjXaPMhN8VX5nIMXVcw",
+        "source_sha256": "3bb671f784693260c6f78006c3c05d70a9c08ffd353fd18677572fa6e4d7a394",
+        "target_digest": "d109c4d41f3a87747b0bd190a3e9112c8531308e6fbd6dcdd41001c5e7d9d19c"
+      },
       "source": {
         "authors": [
           "Francesca Giuffrida",
@@ -37,7 +61,7 @@
         "revision": "2e04c878897afc86dc107acd0937cb85d2a3d8cb",
         "sha256": "3bb671f784693260c6f78006c3c05d70a9c08ffd353fd18677572fa6e4d7a394"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d109c4d41f3a87747b0bd190a3e9112c8531308e6fbd6dcdd41001c5e7d9d19c"
     }
   }

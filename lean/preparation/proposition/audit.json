@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size zero the matrix type has the single empty matrix. Values at size zero cannot change either limit at infinity.",
+      "clause": "matrix-and-statistic-domain",
+      "conclusion": "The domain contains every binary square matrix of the given size, including every possible later observation.",
+      "definitions": "Two Fin n indices pick a row and a column and Bool supplies exactly the values zero and one. The statistic has real codomain.",
+      "dependencies": "The same BinaryMatrix n type is used for every sum, fiber and observation in the target.",
+      "hypotheses": "Equation (12) allows rectangular matrices. The frozen manuscript specializes to equal row and column counts and one real component.",
+      "nonvacuity": "An all-zero matrix exists at every size. Constant statistics and nonconstant statistics at positive sizes are in the domain.",
+      "quantifiers": "The outer binder at Target line 58 ranges over every family that assigns one scalar statistic to every natural size.",
+      "scope_and_credit": "Giuffrida, Squartini, Grünwald and Garlaschelli supply the matrix model in §III, equation (12). The deposited claim specializes its domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A value outside the range can index the Lean helper. MeasureDiv always uses an attained value and hence a positive denominator.",
+      "clause": "attained-fiber-and-microcanonical-law",
+      "conclusion": "The pMic law gives total mass one on every fiber used in measureDiv because the same positive cardinality counts all its nonzero terms.",
+      "definitions": "The filter counts the equality fiber literally. The two branches of pMic give reciprocal cardinality on the fiber and zero off it.",
+      "dependencies": "Omega depends on the complete matrix type and on real equality of the statistic. Pmic uses no canonical parameters.",
+      "hypotheses": "The manuscript requires an attained value. The target uses stat G for the observed matrix, providing a member of that fiber.",
+      "nonvacuity": "The observation itself witnesses positivity of omega, including for a constant statistic or an empty matrix.",
+      "quantifiers": "At a fixed size and statistic, omega counts all configurations with the supplied value and pMic is evaluated at each matrix.",
+      "scope_and_credit": "The graphical values, fiber size and law are those of the four paper authors in §III.A, equations (15) and (16).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant statistic gives the uniform law for every parameter. At size zero the unique matrix has mass one.",
+      "clause": "canonical-law",
+      "conclusion": "Normalization yields positive masses summing to one for each finite real parameter on the indicated finite sample space.",
+      "definitions": "The numerator uses the negative product of parameter and scalar statistic. The partition function sums the same exponential over all matrices.",
+      "dependencies": "Real.exp and finite sums encode the scalar specialization of the canonical exponential family.",
+      "hypotheses": "A real parameter is sufficient to define this law. The expectation equality is a separate hypothesis for the measure comparison.",
+      "nonvacuity": "Real exponentials are positive and the set of binary matrices is nonempty, so the partition function is positive, including at parameter zero.",
+      "quantifiers": "For each size and statistic, pCan assigns mass to each binary matrix for every finite real parameter.",
+      "scope_and_credit": "The minus sign and the full partition function come from equation (20). The paper writes a dot product for its general vector parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The canonical supremum includes endpoint likelihood values as limits when a finite parameter does not attain the maximum.",
+      "clause": "maximized-likelihoods",
+      "conclusion": "The definitions supply the two pointwise maximized likelihood values that are later normalized across all data.",
+      "definitions": "LMic is the reciprocal size of the matrix’s fiber. LCan is the supremum of that matrix’s normalized exponential likelihood.",
+      "dependencies": "LMic uses omega and lCan uses pCan. The nonempty set of canonical probabilities is bounded above by one.",
+      "hypotheses": "The observed value is attained by construction. For the canonical likelihood, every finite real parameter defines a positive probability bounded by one.",
+      "nonvacuity": "The microcanonical likelihood is positive because the fiber contains the data matrix. Parameter zero witnesses a positive lower bound on the canonical supremum.",
+      "quantifiers": "At every size, both likelihoods are defined separately for each data matrix. The canonical supremum ranges over all real parameters.",
+      "scope_and_credit": "The likelihood interpretation is from §II and equation (17). Taking a supremum makes the canonical likelihood value precise at unattained endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero the likelihood normalizers are positive and both resulting laws are point masses on the empty matrix.",
+      "clause": "normalized-maximum-likelihood",
+      "conclusion": "The result is one probability distribution for each model with positive mass throughout the same matrix space.",
+      "definitions": "Each NML definition divides its likelihood by the sum of that model’s likelihood over the full binary matrix space.",
+      "dependencies": "NmlMic depends on lMic and nmlCan depends on lCan. Each denominator uses the same likelihood function as its numerator.",
+      "hypotheses": "Every likelihood being normalized is positive and at most one, and the sample space is finite and nonempty.",
+      "nonvacuity": "The positive term at the all-zero matrix already guarantees a positive normalizing sum for either model.",
+      "quantifiers": "For both choices of model, the law is evaluated on every matrix and normalized separately at the same size.",
+      "scope_and_credit": "The four authors use the normalized maximum likelihood construction in §II.A, equation (8), and compare these laws in §IV.C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero mass under the first law, the leading multiplier gives a zero term in Lean, implementing the manuscript’s convention.",
+      "clause": "kl-divergence",
+      "conclusion": "The formula computes the finite KL divergence with the first argument providing the weights and the numerator of the log ratio.",
+      "definitions": "The summand is P times the natural log of P divided by Q, in that order. Real.log represents the natural logarithm.",
+      "dependencies": "The definition uses the matrix Fintype and Real.log. The two calling definitions fix the two ordered pairs of distributions.",
+      "hypotheses": "The two calls use pCan or nmlCan as the second argument. Both are strictly positive on every matrix.",
+      "nonvacuity": "All used instances have positive Q and at least one matrix of positive P mass, so the finite sum applies to the actual probability laws.",
+      "quantifiers": "For each pair of laws used at a fixed size, the sum runs over every binary matrix of that size.",
+      "scope_and_credit": "Equations (22) and (69) use natural logarithms and put the microcanonical distribution first in the two relevant comparisons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization uses the row count n. The asymptotic filter discards the single index at which this count is zero.",
+      "clause": "model-limit-hypothesis",
+      "conclusion": "This limit is the premise of the deposited converse and provides the hypothesis under which all matched measure limits are queried.",
+      "definitions": "ModelDiv is the ordered KL divergence of nmlMic and nmlCan for the same statistic at each size.",
+      "dependencies": "This premise uses modelDiv and the real quotient by the cast of n, with Tendsto from atTop to the neighborhood filter of zero.",
+      "hypotheses": "At natural sizes tending to infinity, the ratio of that model divergence to the row count tends to zero.",
+      "nonvacuity": "Constant statistics give identical NML laws, and the fixed refutation supplies a nonconstant family satisfying the premise as well.",
+      "quantifiers": "For every family of statistics, there is one model-level premise before the quantifiers over observation and parameter sequences.",
+      "scope_and_credit": "The divergence and model scale come from (69) and (70). The paragraph after (71) raises the implication in this direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At small sizes a sequence may use arbitrary real values. A nonconstant statistic’s extreme values need not be matched by any finite parameter.",
+      "clause": "eventual-expectation-matching",
+      "conclusion": "Each sequence pair satisfying this matching condition falls within the scope of the requested measure-level conclusion.",
+      "definitions": "IsMatched at lines 24–26 evaluates the expected statistic under pCan at the given parameter and equates it to the observed value.",
+      "dependencies": "The matching predicate uses the same statistic, observation and canonical law as the ensuing measureDiv expression.",
+      "hypotheses": "The equality is required at every sufficiently large natural size, expressed by eventual truth at atTop.",
+      "nonvacuity": "Constant statistics satisfy matching for every parameter, and the cited counterexample has finite matching at all sizes starting from two.",
+      "quantifiers": "For a fixed statistic family with the model limit, the target quantifies over every full observation sequence and every full real parameter sequence.",
+      "scope_and_credit": "Equation (21) supplies the expectation equality. The frozen target restricts comparisons to sequences that eventually admit a finite real match.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Omitting any finite initial segment preserves the limit. The observation makes the microcanonical fiber nonempty at every size.",
+      "clause": "measure-limit-conclusion",
+      "conclusion": "The proposed consequence is convergence of the measure divergence divided by n to zero along all natural sizes tending to infinity.",
+      "definitions": "MeasureDiv at lines 32–34 is KL from the microcanonical law of the observation’s fiber to the canonical law at that size’s parameter.",
+      "dependencies": "The conclusion combines measureDiv, the common row-count scale and the same atTop and zero-neighborhood filters as the premise.",
+      "hypotheses": "The premises are the model-level zero limit for that family and eventual equality of the canonical expectation to the observed statistic.",
+      "nonvacuity": "The upstream result supplies a matched pair of sequences for which this limit fails, with a positive lower bound along the even subsequence.",
+      "quantifiers": "The conclusion is asserted for each previously quantified observation and parameter sequence satisfying eventual matching.",
+      "scope_and_credit": "The paper gives the measure-level comparison in (22) and (35) and leaves the general reverse of (71) to future work. TrureTuring supplies the later negation of this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "601d1117cd39d26c1a905ba9e087f2de4f8cffe6a96fc6f51a28ad0242a50928",
+  "repository": "lean4human/L4H-20261209-221135-0ECB-GiuffridaEtAlEnsembleEquivalenceConverse",
+  "reviewer_operation": "site-review-x9reCHdASQ9TXuGRHZsM9A-dMjXaPMhN8VX5nIMXVcw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the frozen manuscript’s full restricted converse. Equations (12), (15)–(17) and (20)–(22) supply the sample space, fiber law, likelihoods, canonical law, matching and measure comparison. Equation (8) supplies both NML laws. Equations (69)–(71) and the ensuing paragraph determine the model premise and direction, and (35) fixes the measure conclusion. Both decoded translations bind every statistic family and every eventually matched observation and real parameter sequence at the same row scale. The related NML-optimal-prior question in §VI is an independent question.",
+  "source_digest": "3bb671f784693260c6f78006c3c05d70a9c08ffd353fd18677572fa6e4d7a394",
+  "target_id": "proposition"
+}
